@@ -19,12 +19,11 @@ will install a virtual environment under the folder .venv with all system site p
 ```
 source ./.venv/bin/activate
 ```
-4. In the environment, you'll need to follow [this guide](https://github.com/hailo-ai/hailo-apps/blob/main/doc/user_guide/installation.md) to install the hailo-apps dependency into the project. Follow the *installing via pip* instructions.
-5. Finally, you can install all other dependencies in the requirements.txt file in this directory.
+4. Finally, you can install all other dependencies in the requirements.txt file in this directory.
 ```
 pip install -r requirements.txt
 ```
-6. From the repository root, run the app:
+5. From the repository root, run the app:
 ```
 python3 PPE/detection.py
 ```
