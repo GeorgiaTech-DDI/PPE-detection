@@ -31,7 +31,7 @@ The MVP identifies whether a detected person is wearing safety glasses. It is no
 - **Face tracking:** Stable IDs prevent unrelated detections from resetting each person's state.
 - **Separate face and goggles models:** This isolates face localization from PPE classification and lets each model be replaced independently. It also ensures that PPE classification is only run on areas of interest in the images, and only when those areas of interest are present.
 - **Temporal hysteresis:** Requiring repeated observations and asymmetric thresholds prevents noisy, one-frame detections from changing the LED state. Becoming `WEARING` requires more evidence than returning to `NOT_WEARING`.
-- **Fail-safe LED aggregation:** One non-compliant tracked person makes the overall state red. Nobody in the image
+- **Aggregation of all subjects in frame:** One non-compliant tracked person makes the overall state red. Nobody in the image
 - **Indication of operation at all times:** The LED strip is yellow when no faces are present to show that the device is running.
 - **Letterboxing:** Face crops are padded rather than stretched so the goggles model receives the same proportions during training and inference.
 
