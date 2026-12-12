@@ -87,11 +87,14 @@ class GoggleStateTracker:
     def aggregate_state(self) -> WearState:
         """Any tracked face without goggles wins, so the panel errs toward red."""
         states = [goggle_state.state for goggle_state in self.states.values()]
-        if WearState.NOT_WEARING in states:
+        if WearState.NoT_WEARING in states:
             return WearState.NOT_WEARING
-        if WearState.WEARING in states:
+        elif WearState.UNKNOWN in states:
+            return WearState.UNKNOWN
+        elif states and all(state == WearState.WEARING for state in states):
             return WearState.WEARING
-        return WearState.UNKNOWN
+        else:
+            return WearState.UNKNOWN
 
     def update(self, timestamp: float, scores_by_id: dict[int, float]) -> None:
         """
